@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Explore styles · RoomPlanner</title>
+	<meta name="description" content="RoomPlanner: discover furniture, arrange it in your own rooms, and share your designs.">
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23221e1a'/%3E%3Ccircle cx='23' cy='22' r='4' fill='%23b5562f'/%3E%3C/svg%3E">
+	<link rel="stylesheet" href="/css/global.css">
+	<link rel="stylesheet" href="/css/browse.css">
+</head>
+<body data-page="styles">
+	<header id="site-nav" class="site-nav"></header>
+
+	<main class="wrap page">
+		<div class="page-head">
+			<p class="eyebrow">Styles</p>
+			<h1>What's <em>your style?</em></h1>
+			<p class="lead">Pick a look to see the rooms people have shared in it and the pieces they used.</p>
+		</div>
+		<div class="style-grid" id="style-grid" role="tablist" aria-label="Styles"></div>
+
+		<section class="section" id="style-results" hidden>
+			<div class="section-head">
+				<div><p class="eyebrow" id="style-eyebrow"></p><h2 id="style-title"></h2><p class="muted" id="style-blurb"></p></div>
+			</div>
+			<div class="grid rooms" id="style-rooms"></div>
+			<div class="section-head" style="margin-top:56px"><div><h2>Pieces in this <em>style</em></h2></div><a class="link-arrow" id="shop-style" href="/browse.html">Shop this style →</a></div>
+			<div class="grid products" id="style-products"></div>
+		</section>
+	</main>
+
+	<footer class="site-footer"></footer>
+
+	<script src="/js/auth.js"></script>
+	<script src="/js/products.js"></script>
+	<script src="/js/rooms.js"></script>
+</body>
+</html>

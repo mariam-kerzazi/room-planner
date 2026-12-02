@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Studio · RoomPlanner</title>
+	<meta name="description" content="RoomPlanner: discover furniture, arrange it in your own rooms, and share your designs.">
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23221e1a'/%3E%3Ccircle cx='23' cy='22' r='4' fill='%23b5562f'/%3E%3C/svg%3E">
+	<link rel="stylesheet" href="/css/global.css">
+	<link rel="stylesheet" href="/css/studio.css">
+</head>
+<body data-page="studio">
+	<header id="site-nav" class="site-nav"></header>
+
+	<!-- Protected page: the server only sends this to logged-in users -->
+	<main class="studio" id="studio">
+		<aside class="studio-side" aria-label="Pieces">
+			<div class="side-head">
+				<div class="chips" role="tablist">
+					<button class="chip active" data-source="saved">Saved</button>
+					<button class="chip" data-source="all">All products</button>
+				</div>
+				<input type="search" id="piece-q" placeholder="Search pieces…" aria-label="Search pieces">
+				<div class="kind-tabs" id="kind-tabs" role="tablist" aria-label="Furniture type">
+					<button class="kind active" data-kind="" title="Everything">All</button>
+					<button class="kind" data-kind="beds" title="Beds">Beds</button>
+					<button class="kind" data-kind="seating" title="Sofas and chairs">Seating</button>
+					<button class="kind" data-kind="tables" title="Tables and storage">Tables</button>
+					<button class="kind" data-kind="lighting" title="Lamps">Lights</button>
+					<button class="kind" data-kind="decor" title="Rugs, plants and decor">Decor</button>
+				</div>
+			</div>
+			<p class="side-hint">Click a piece or drag it onto the floor. It's added to the room right away.</p>
+			<div class="piece-list" id="piece-list"></div>
+		</aside>
+
+		<section class="studio-main">
+			<div class="studio-bar">
+				<div class="bar-left">
+					<select id="room-picker" aria-label="Choose a room"></select>
+					<span class="save-state" id="save-state"></span>
+				</div>
+				<div class="btn-row">
+					<label class="check snap" title="Snap pieces to a grid and rotation to 15°"><input type="checkbox" id="snap"> Snap to grid</label>
+					<button class="btn small outline" id="details-btn">Room details</button>
+					<a class="btn small outline" id="view-btn" href="#">View</a>
+					<button class="btn small outline" id="reset-btn" title="Put pieces back where they were last saved">Undo moves</button>
+					<button class="btn small accent" id="save-btn">Save layout</button>
+				</div>
+			</div>
+
+			<div class="canvas-wrap">
+				<div class="plan editor floor-oak" id="plan" tabindex="0" aria-label="Room floor plan. Select a piece, then use the arrow keys to move it, R to rotate and Delete to remove it.">
+					<div class="door-swing"></div>
+				</div>
+				<!-- Little toolbar that floats above the selected piece -->
+				<div class="float-tools" id="float-tools" hidden>
+					<button data-tool="rotate-left" title="Rotate left (Shift+R)" aria-label="Rotate left">⟲</button>
+					<button data-tool="rotate-right" title="Rotate right (R)" aria-label="Rotate right">⟳</button>
+					<button data-tool="duplicate" title="Duplicate (D)" aria-label="Duplicate">⧉</button>
+					<button data-tool="remove" title="Remove (Delete)" aria-label="Remove">🗑</button>
+				</div>
+				<div class="canvas-empty" id="canvas-empty">
+					<h3>An empty room, full of possibility.</h3>
+					<p>Pick pieces from the left to start arranging.</p>
+				</div>
+			</div>
+
+			<div class="inspector" id="inspector">
+				<div class="inspector-empty" id="inspector-empty">
+					<strong id="room-total">$0.00</strong> <span class="muted" id="room-count">· 0 pieces</span>
+					<span class="muted keys">Tip: select a piece, then ← ↑ → ↓ move · R rotate · Delete remove</span>
+				</div>
+				<div class="inspector-item" id="inspector-item" hidden>
+					<img id="sel-img" alt="">
+					<div class="sel-info"><strong id="sel-name"></strong><span class="muted" id="sel-price"></span></div>
+					<div class="control"><label for="sel-rot">Rotate <span id="rot-val">0°</span></label><input type="range" id="sel-rot" min="0" max="359" step="1"></div>
+					<div class="control"><label for="sel-scale">Size <span id="scale-val">100%</span></label><input type="range" id="sel-scale" min="0.4" max="2.5" step="0.05"></div>
+					<div class="btn-row">
+						<button class="btn small outline icon" id="rot-left" title="Rotate left 45°">⟲</button>
+						<button class="btn small outline icon" id="rot-right" title="Rotate right 45°">⟳</button>
+						<button class="btn small outline" id="front-btn" title="Bring to front">Front</button>
+						<button class="btn small outline" id="dup-btn">Duplicate</button>
+						<button class="btn small danger" id="remove-btn">Remove</button>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer"></footer>
+
+	<script src="/js/auth.js"></script>
+	<script src="/js/rooms.js"></script>
+	<script src="/js/editor.js"></script>
+</body>
+</html>

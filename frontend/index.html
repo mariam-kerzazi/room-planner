@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>RoomPlanner: find inspiration, make it yours</title>
+	<meta name="description" content="RoomPlanner: discover furniture, arrange it in your own rooms, and share your designs.">
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23221e1a'/%3E%3Ccircle cx='23' cy='22' r='4' fill='%23b5562f'/%3E%3C/svg%3E">
+	<link rel="stylesheet" href="/css/global.css">
+	<link rel="stylesheet" href="/css/home.css">
+</head>
+<body data-page="home">
+	<header id="site-nav" class="site-nav"></header>
+
+	<main>
+		<section class="hero wrap">
+			<div class="hero-text">
+				<p class="eyebrow">Discover · Shop · Create · Share</p>
+				<h1>Find inspiration.<br><em>Make it yours.</em></h1>
+				<p class="lead">Explore spaces, discover pieces, and arrange them into a room that feels like you, before you buy or move a single thing.</p>
+				<div class="btn-row">
+					<a class="btn accent" id="hero-cta" href="/login.html?tab=register">Start designing</a>
+					<a class="btn outline" href="/showcase.html">Explore spaces</a>
+				</div>
+				<div class="hero-stats" id="hero-stats"></div>
+			</div>
+			<div class="hero-visual" id="hero-visual">
+				<div class="skeleton" style="min-height:380px"></div>
+			</div>
+		</section>
+
+		<section class="section wrap">
+			<div class="section-head">
+				<div><p class="eyebrow">Trending</p><h2>Explore <em>spaces</em></h2><p class="muted">The most-liked rooms from the community.</p></div>
+				<a class="link-arrow" href="/showcase.html">View all →</a>
+			</div>
+			<div class="grid rooms" id="featured-rooms"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+		</section>
+
+		<section class="section wrap">
+			<div class="section-head">
+				<div><p class="eyebrow">The catalog</p><h2>Discover <em>pieces</em></h2></div>
+				<a class="link-arrow" href="/browse.html">Shop all →</a>
+			</div>
+			<div class="grid products" id="featured-products"></div>
+		</section>
+
+		<section class="section wrap">
+			<div class="steps">
+				<div class="step"><span class="num">01</span><h3>Discover</h3><p>Browse furniture, decor and rooms other people have shared.</p></div>
+				<div class="step"><span class="num">02</span><h3>Shop</h3><p>Compare prices and retailers, and save the pieces you love.</p></div>
+				<div class="step"><span class="num">03</span><h3>Create</h3><p>Drag your pieces into a room, then rotate and resize until it fits.</p></div>
+				<div class="step"><span class="num">04</span><h3>Share</h3><p>Publish your room so others can like it and recreate it.</p></div>
+			</div>
+		</section>
+
+		<section class="wrap">
+			<div class="cta-band">
+				<div><h2>Your next room <em>starts here.</em></h2><p>Free to use. No measuring tape required.</p></div>
+				<a class="btn accent" id="band-cta" href="/login.html?tab=register">Create your first room</a>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer"></footer>
+
+	<script src="/js/auth.js"></script>
+	<script src="/js/products.js"></script>
+	<script src="/js/rooms.js"></script>
+</body>
+</html>

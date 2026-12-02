@@ -1,0 +1,72 @@
+/* ==========================================================
+   Shop (browse), Styles and Discover (showcase) pages
+   ========================================================== */
+.page { padding-top: 48px; padding-bottom: 40px; }
+.page-head { margin-bottom: 36px; }
+.page-head h1 { margin: 10px 0 14px; }
+
+/* ---------- SHOP ---------- */
+.shop { display: grid; grid-template-columns: 250px 1fr; gap: 36px; align-items: start; }
+.filters { position: sticky; top: 92px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.result-count { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
+
+/* Product detail pop-up */
+.product-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.product-detail .pic { background: #fff; border-radius: var(--radius); border: 1px solid var(--line); padding: 20px; display: grid; place-items: center; }
+.product-detail .pic img { max-height: 320px; object-fit: contain; }
+.product-detail .price { font-family: var(--serif); font-size: 2rem; margin: 10px 0 14px; }
+.product-detail .desc { color: var(--ink-2); margin-bottom: 20px; }
+.used-in { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.9rem; }
+.used-in a { display: block; padding: 4px 0; color: var(--terracotta); text-decoration: none; }
+.used-in a:hover { text-decoration: underline; }
+
+/* ---------- STYLES ---------- */
+.style-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.style-tile {
+	position: relative;
+	text-align: left;
+	border: 1px solid var(--line);
+	background: var(--paper);
+	border-radius: var(--radius);
+	padding: 0;
+	cursor: pointer;
+	overflow: hidden;
+	font: inherit;
+	color: var(--ink);
+	transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.style-tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.style-tile.active { border-color: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
+.style-tile .swatches { display: flex; height: 92px; }
+.style-tile .swatches span { flex: 1; }
+.style-tile .txt { padding: 14px 16px 16px; }
+.style-tile h3 { font-size: 1.3rem; }
+.style-tile p { color: var(--muted); font-size: 0.85rem; margin-top: 2px; }
+
+/* ---------- SHOWCASE ---------- */
+.toolbar { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 26px; }
+.toolbar input, .toolbar select { width: auto; flex: 1; min-width: 180px; }
+
+.detail { display: grid; grid-template-columns: 1.55fr 1fr; gap: 40px; align-items: start; }
+.detail .plan-frame { background: var(--paper); border-radius: 24px; padding: 24px; box-shadow: var(--shadow); position: sticky; top: 92px; }
+.detail .back { display: inline-block; margin-bottom: 20px; color: var(--muted); text-decoration: none; font-size: 0.92rem; }
+.detail .back:hover { color: var(--ink); }
+.detail h1 { font-size: clamp(2rem, 4vw, 3rem); margin: 10px 0 10px; }
+.detail .by { color: var(--muted); margin-bottom: 14px; }
+.detail .desc { color: var(--ink-2); margin-bottom: 22px; }
+.item-list { list-style: none; padding: 0; margin: 22px 0 0; border-top: 1px solid var(--line); }
+.item-list li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); cursor: default; transition: background 0.15s; }
+.item-list li:hover, .item-list li.hl { background: rgba(181,86,47,0.06); }
+.item-list img { width: 44px; height: 44px; object-fit: contain; background: #fff; border-radius: 8px; border: 1px solid var(--line); }
+.item-list .name { flex: 1; font-size: 0.92rem; }
+.item-list .name small { display: block; color: var(--muted); font-size: 0.78rem; }
+.item-list .p { font-family: var(--serif); }
+.total-row { display: flex; justify-content: space-between; padding: 14px 0; font-family: var(--serif); font-size: 1.3rem; }
+.like-btn.liked { background: var(--terracotta); color: var(--paper); border-color: var(--terracotta); }
+.plan .piece.hl img { filter: drop-shadow(0 0 0 2px var(--terracotta)) drop-shadow(0 0 8px rgba(181,86,47,0.8)); }
+
+@media (max-width: 900px) {
+	.shop, .detail, .product-detail { grid-template-columns: 1fr; }
+	.filters, .detail .plan-frame { position: static; }
+	.style-grid { grid-template-columns: 1fr 1fr; }
+}
