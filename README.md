@@ -2,6 +2,9 @@
 
 **Find inspiration. Make it yours.**
 
+![Studio](screenshots/studio.png)
+![Shop](screenshots/shop.png)
+
 RoomPlanner is a full-stack web app for planning a room before you buy anything. Browse real furniture, save the pieces you love, arrange them on a 2D floor plan, and share your finished rooms with other people.
 
 Built with **Node.js, Express and MySQL** on the back end and **plain HTML, CSS and JavaScript** on the front end, with no frameworks.
