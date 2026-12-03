@@ -3,9 +3,10 @@
 **Find inspiration. Make it yours.**
 
 <p align="center">
-  <img src="screenshots/studio.png" alt="Studio room editor" width="48%">
-  &nbsp;
-  <img src="screenshots/shop.png" alt="Shop" width="48%">
+  <img src="screenshots/studio.png" alt="Studio room editor" width="700">
+</p>
+<p align="center">
+  <img src="screenshots/shop.png" alt="Shop" width="700">
 </p>
 
 RoomPlanner is a full-stack web app for planning a room before you buy anything. Browse real furniture, save the pieces you love, arrange them on a 2D floor plan, and share your finished rooms with other people.
